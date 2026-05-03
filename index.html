@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rico Fácil</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffd700">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rico Fácil">
+
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#090500;
+  --bg2:#1a1000;
+  --gold:#ffd700;
+  --gold2:#ffb000;
+  --gold3:#fff1a8;
+  --darkGold:#7a4b00;
+  --green:#37ff9b;
+  --red:#ff3b3b;
+  --card:#160d02;
+  --text:#fff8d6;
+}
+html,body{min-height:100%}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 15% 5%, rgba(255,215,0,.25), transparent 28%),
+    radial-gradient(circle at 85% 20%, rgba(255,176,0,.18), transparent 30%),
+    linear-gradient(180deg,#050200,#160b00 48%,#070300);
+  color:var(--text);
+  overflow-x:hidden;
+}
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,215,0,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,215,0,.04) 1px, transparent 1px);
+  background-size:34px 34px;
+  opacity:.7;
+}
+.moneyRain{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+.float{
+  position:absolute;
+  top:-80px;
+  font-size:34px;
+  opacity:.22;
+  animation:fall linear infinite;
+  filter:drop-shadow(0 0 8px rgba(255,215,0,.6));
+}
+.float.diamond{
+  animation-name:fallBlink;
+  opacity:.55;
+}
+@keyframes fall{
+  from{transform:translateY(-90px) rotate(0deg)}
+  to{transform:translateY(120vh) rotate(360deg)}
+}
+@keyframes fallBlink{
+  0%,100%{transform:translateY(-90px) rotate(0deg) scale(.9);opacity:.18}
+  25%{opacity:.95}
+  50%{transform:translateY(55vh) rotate(180deg) scale(1.25);opacity:.35}
+  75%{opacity:1}
+}
+.app{
+  width:100%;
+  max-width:540px;
+  margin:auto;
+  padding:18px;
+  position:relative;
+  z-index:1;
+}
+.header{
+  position:relative;
+  text-align:center;
+  overflow:hidden;
+  border-radius:30px;
+  padding:26px 18px 22px;
+  background:
+    linear-gradient(135deg,#5b3100 0%,#ffd700 28%,#fff6b8 48%,#ffae00 68%,#6a3900 100%);
+  color:#160900;
+  box-shadow:0 0 30px rgba(255,215,0,.45), inset 0 0 28px rgba(255,255,255,.34);
+  border:2px solid rgba(255,255,255,.35);
+}
+.header:before{
+  content:"💎";
+  position:absolute;
+  left:16px;
+  top:12px;
+  font-size:35px;
+  animation:pulse 1.2s infinite;
+}
+.header:after{
+  content:"💎";
+  position:absolute;
+  right:16px;
+  top:12px;
+  font-size:35px;
+  animation:pulse 1.5s infinite reverse;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1);filter:brightness(1)}
+  50%{transform:scale(1.35);filter:brightness(1.8)}
+}
+.logo{
+  font-size:50px;
+  line-height:1;
+  text-shadow:0 3px 0 rgba(0,0,0,.16);
+}
+.header h1{
+  margin:5px 0 4px;
+  font-size:39px;
+  letter-spacing:.5px;
+  font-weight:1000;
+}
+.header p{
+  margin:0;
+  font-weight:800;
+}
+.shine{
+  position:absolute;
+  inset:-80px;
+  background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.5),transparent 62%);
+  transform:translateX(-90%);
+  animation:shine 3.2s infinite;
+}
+@keyframes shine{
+  0%{transform:translateX(-90%)}
+  45%,100%{transform:translateX(90%)}
+}
+.topline{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin:14px 0 4px;
+}
+.mini{
+  background:rgba(255,215,0,.1);
+  border:1px solid rgba(255,215,0,.45);
+  border-radius:16px;
+  padding:10px 6px;
+  text-align:center;
+  color:#ffe979;
+  font-size:12px;
+  font-weight:800;
+  box-shadow:inset 0 0 14px rgba(255,215,0,.06);
+}
+.card{
+  position:relative;
+  background:
+    linear-gradient(180deg,rgba(255,215,0,.08),transparent 25%),
+    linear-gradient(145deg,#201202,#0b0600);
+  border:1px solid rgba(255,215,0,.55);
+  border-radius:24px;
+  padding:17px;
+  margin:15px 0;
+  box-shadow:0 12px 30px rgba(0,0,0,.45), inset 0 0 18px rgba(255,215,0,.06);
+  overflow:hidden;
+}
+.card:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at top right,rgba(255,215,0,.18),transparent 35%);
+  pointer-events:none;
+}
+.status{
+  font-size:15px;
+  line-height:1.45;
+}
+.game{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  font-size:23px;
+  font-weight:1000;
+  color:#ffe66d;
+  text-shadow:0 0 10px rgba(255,215,0,.35);
+  margin-bottom:10px;
+}
+.game span:first-child{display:flex;align-items:center;gap:7px}
+.badge{
+  background:linear-gradient(135deg,#ff3434,#8b0000);
+  color:#fff;
+  border-radius:999px;
+  padding:5px 10px;
+  font-size:12px;
+  box-shadow:0 0 14px rgba(255,0,0,.45);
+  white-space:nowrap;
+}
+button,input{
+  width:100%;
+  padding:16px;
+  border-radius:17px;
+  font-size:16px;
+  margin:8px 0;
+}
+button{
+  position:relative;
+  border:1px solid rgba(255,255,255,.35);
+  background:linear-gradient(135deg,#fff3a7,#ffd700 35%,#ffab00 72%,#8d5600);
+  font-weight:1000;
+  color:#150900;
+  cursor:pointer;
+  box-shadow:0 8px 0 #5b3500,0 0 22px rgba(255,215,0,.3);
+  text-transform:uppercase;
+  letter-spacing:.3px;
+}
+button:active{transform:translateY(4px);box-shadow:0 4px 0 #5b3500,0 0 14px rgba(255,215,0,.25)}
+button.secondary{
+  background:linear-gradient(135deg,#251300,#442600);
+  color:#ffe579;
+  box-shadow:none;
+  border:1px solid rgba(255,215,0,.55);
+  text-transform:none;
+}
+input{
+  border:1px solid rgba(255,215,0,.45);
+  background:#080400;
+  color:#fff;
+  outline:none;
+}
+input:focus{box-shadow:0 0 0 3px rgba(255,215,0,.16)}
+label{
+  display:block;
+  font-size:13px;
+  color:#ffe579;
+  font-weight:bold;
+  margin-top:7px;
+}
+.nums{
+  margin-top:12px;
+  min-height:36px;
+  font-size:21px;
+  line-height:1.7;
+  font-weight:900;
+  color:#fff4a8;
+  text-align:center;
+  text-shadow:0 0 12px rgba(255,215,0,.25);
+}
+.resultBox{
+  display:none;
+  background:rgba(255,215,0,.08);
+  border:1px dashed rgba(255,215,0,.55);
+  border-radius:18px;
+  padding:10px;
+}
+.resultItem{
+  padding:8px 4px;
+  border-bottom:1px solid rgba(255,215,0,.18);
+}
+.resultItem:last-child{border-bottom:0}
+.pay{
+  display:none;
+  text-align:center;
+  background:
+    radial-gradient(circle at center top,rgba(255,215,0,.2),transparent 38%),
+    linear-gradient(145deg,#211200,#080400);
+  border:2px solid #ffd700;
+}
+.pay h2{
+  margin:2px 0 8px;
+  font-size:27px;
+  color:#fff0a3;
+}
+.price{
+  font-size:28px;
+  color:#37ff9b;
+  font-weight:1000;
+  text-shadow:0 0 16px rgba(55,255,155,.35);
+}
+.code{
+  font-size:14px;
+  background:#070300;
+  border:1px dashed #ffd700;
+  border-radius:14px;
+  padding:12px;
+  word-break:break-all;
+  color:#ffe66d;
+}
+.small{
+  font-size:12px;
+  color:#d7c08d;
+  text-align:center;
+  line-height:1.5;
+}
+.ok{color:#66ffbd;font-weight:bold}
+.histItem{
+  background:rgba(255,215,0,.06);
+  border:1px solid rgba(255,215,0,.26);
+  border-radius:18px;
+  padding:12px;
+  margin:10px 0;
+}
+.histItem b{color:#ffe66d}
+.installBox{
+  display:none;
+}
+.footer{
+  opacity:.75;
+  margin:20px 0 6px;
+}
+.moneyNote{
+  display:inline-block;
+  background:linear-gradient(135deg,#0c7f36,#35e070);
+  color:#eaffef;
+  border:2px solid rgba(255,255,255,.38);
+  border-radius:8px;
+  padding:3px 8px;
+  font-weight:1000;
+  box-shadow:0 0 14px rgba(55,255,155,.28);
+}
+
+.roletaBox{
+  display:none;
+  margin-top:12px;
+  text-align:center;
+}
+.roletaFrame{
+  background:radial-gradient(circle,#ffd700 0%,#ffb000 35%,#3b2100 70%);
+  border:2px solid rgba(255,255,255,.45);
+  border-radius:26px;
+  padding:16px;
+  box-shadow:0 0 25px rgba(255,215,0,.42), inset 0 0 22px rgba(255,255,255,.18);
+}
+.animalSpin{
+  font-size:34px;
+  font-weight:1000;
+  color:#120900;
+  min-height:82px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-shadow:0 1px 0 rgba(255,255,255,.4);
+}
+.explosao{
+  animation:boom .55s ease-out 1;
+}
+@keyframes boom{
+  0%{transform:scale(.6);filter:brightness(1)}
+  55%{transform:scale(1.35);filter:brightness(2)}
+  100%{transform:scale(1);filter:brightness(1)}
+}
+.shareBox{
+  text-align:center;
+}
+.shareBox p{
+  margin:6px 0 10px;
+  color:#ffe579;
+  font-size:14px;
+  font-weight:bold;
+}
+.histHeader{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  user-select:none;
+}
+.histContent{display:none;margin-top:10px}
+.histContent.open{display:block}
+.lockSafe{
+  margin:16px 0 4px;
+  padding:12px;
+  border-radius:18px;
+  border:1px solid rgba(55,255,155,.35);
+  background:rgba(55,255,155,.07);
+  color:#adffd4;
+  text-align:center;
+  font-weight:bold;
+}
+
+
+.animalFoto{
+  font-size:58px;
+  display:block;
+  margin-bottom:4px;
+}
+.roletaFrame{cursor:pointer}
+
+
+.gameBody{display:none;margin-top:10px}
+.gameBody.open{display:block}
+.gameToggle{cursor:pointer}
+.plusBtn{
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  margin:10px auto;
+  display:block;
+  font-size:34px;
+  line-height:1;
+  padding:0;
+}
+
+
+.pixGrid{
+  display:grid;
+  grid-template-columns:1fr 116px;
+  gap:12px;
+  align-items:center;
+  margin-top:10px;
+}
+.qrPix{
+  width:116px;
+  height:116px;
+  background:#fff;
+  border-radius:12px;
+  padding:7px;
+  border:2px solid #ffd700;
+  box-shadow:0 0 18px rgba(255,215,0,.45);
+}
+.qrPix img{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.unlockStep{
+  margin-top:10px;
+}
+#codigoArea{display:none}
+.savedPhone{
+  display:none;
+  margin:8px 0;
+  color:#adffd4;
+  font-size:13px;
+  font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+<div class="moneyRain" id="moneyRain"></div>
+
+<div class="app">
+
+  <div class="header">
+    <div class="shine"></div>
+    <div class="logo">💰💎</div>
+    <h1>Rico Fácil</h1>
+    <p>Sua Chance de mudar de VIDA e ficar Rico</p>
+  </div>
+
+  <div id="installBox" class="card installBox">
+    <div class="game"><span>📲 Instalar App</span><span>💎</span></div>
+    <div class="status">Instale o Rico Fácil no celular e use como aplicativo.</div>
+    <button onclick="instalarApp()">Instalar agora</button>
+  </div>
+
+  <div class="card">
+    <div class="game gameToggle" onclick="toggleJogo('megaBody')"><span>💰 Mega-Sena</span> <span id="freeMega" class="badge">+1 grátis</span></div>
+    <div id="megaBody" class="gameBody">
+      <button class="plusBtn" onclick="gerarMega()">+</button>
+      <div id="megaOut" class="nums resultBox hiddenResult"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="game gameToggle" onclick="toggleJogo('lotoBody')"><span>🤑 Lotofácil</span> <span id="freeLoto" class="badge">+1 grátis</span></div>
+    <div id="lotoBody" class="gameBody">
+      <button class="plusBtn" onclick="gerarLoto()">+</button>
+      <div id="lotoOut" class="nums resultBox hiddenResult"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="game gameToggle" onclick="toggleJogo('bichoBody')"><span>🐯 Bicho da Sorte</span> <span id="freeBicho" class="badge">+1 grátis</span></div>
+    <div id="bichoBody" class="gameBody">
+      <button class="plusBtn" onclick="gerarBicho()">+</button>
+      <div id="roletaBox" class="roletaBox">
+        <div class="roletaFrame" onclick="girarRoletaBicho()">
+          <div id="animalSpin" class="animalSpin">🐯 Toque aqui para girar</div>
+        </div>
+      </div>
+      <div id="bichoOut" class="nums resultBox hiddenResult"></div>
+    </div>
+  </div>
+
+  <div id="payBox" class="card pay">
+    <h2>🔓 Liberar acesso VIP</h2>
+    <p><b>Outras pessoas já faturaram.</b><br>Vai ficar de fora?</p>
+    <div class="price">R$ 9,90 / mês</div>
+
+    <div class="pixGrid">
+      <div>
+        <p><b>Chave Pix:</b></p>
+        <div class="code" id="pix">5b0c3aca-b592-4597-8878-45ae22d0675f</div>
+      </div>
+      <div class="qrPix">
+        <img alt="QR Code Pix" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACg0lEQVR4nO2bQWrkMBBFX40NvZQhB8hR1Dcb5mb2UfoAAXlpsPmzkOQ4HUIIuE17pmrRIOstPhRVqlKpTfzEhl8/wsF555133nnnnf+Kt2ItwGIMXf1hrHvXA/U4vzMfJUkJGLpGMLYQbxfZlUaSpI/8o/U4vzM/lggtP0GyK4sBUAP7SD3OP4iPNzPizUx/uuZz8/T0+p3/YO39h6FrZiMIg8XEeKwe5x/DB0k9QEwALEasp66k+Wg9zu/KD2Zm1q2fx0susuzKksvnY/U4vxOf8/Pnc3YxCDO633s2/c5/Y7n5KVm5kaR5m5C3G5L6Z9Pv/DdWHJcaETWTo7Z/9/S6Ed2/5+WHDvKpG1MjYDG70ojhdTIGu5Tq61n1O/+Flf4ops40vE6moUtASBjjy1wqLRbTMXqc35ev+VkzOXRzLk7rfk7XlfP8fDJ+PX9BfajH7Opz9TTKnbCfv2fkt/UVG1/OHwtrj99z83kWGCZTz2IwXmRXAEKpqcvySfU7/5WVMM0Nb4nf0v+GOefsnL09fs/IF//m++eg3B+V/jfh/e/Z+U38lg6XRqVgTjWc+1ArLvfvyfjNfNCilra0vuGthTAZQ5cwwmF6nH8MnwdGF0l5vt9ill/qlOXBepzfh1/vN4oR07Ynfm99/fw9JV/rq2xNLbLWIVK5jvb6+dx8rAFrVxZTn0f7jd7732P1OL8Tv72mWmO1ltPrMvn895/hw0y+v/qtyXJr1IfJ37efk//0fhIaGWEyDdbI4s2A8IbPB0/JV/8GAWN5baWhSyKmziDMLbFfjtLj/L78ff1cb6LLUusjHT9/T8nfv58U3P1rYS2iD9HjvPPOO++88/8D/xfoAPpHiTO2cAAAAABJRU5ErkJggg==">
+      </div>
+    </div>
+
+    <button onclick="copiarPix()">Copiar chave Pix 💰</button>
+
+    <div id="telefoneArea" class="unlockStep">
+      <label>Seu WhatsApp</label>
+      <input id="telLiberar" inputmode="numeric" placeholder="Ex: 47 98888-8888">
+      <button onclick="avisarWhats()">Já paguei — avisar no WhatsApp 💬</button>
+    </div>
+
+    <div id="codigoArea" class="unlockStep">
+      <div id="telefoneSalvo" class="savedPhone"></div>
+      <label>Código de liberação</label>
+      <input id="codigoLiberar" inputmode="numeric" placeholder="Digite o código recebido">
+      <button onclick="liberar()">Liberar por 30 dias 💎</button>
+      <button class="secondary" onclick="trocarTelefone()">Trocar WhatsApp</button>
+    </div>
+  </div>
+
+
+  <div class="card shareBox">
+    <div class="game"><span>📲 Compartilhar app</span><span>💎</span></div>
+    <p>Envie o Rico Fácil para outra pessoa acessar pelo link.</p>
+    <button onclick="compartilharApp()">Compartilhar agora 💰</button>
+  </div>
+
+  <div class="card">
+    <div class="histHeader" onclick="toggleHist()">
+      <div class="game" style="margin:0"><span>📜 Histórico salvo</span><span id="histArrow">⬇️</span></div>
+    </div>
+    <div id="histContent" class="histContent">
+      <div id="hist"></div>
+    </div>
+  </div>
+
+  <div id="statusBox" class="card status"></div>
+
+  <div class="lockSafe">🔒 Compra segura via Pix • acesso liberado por código</div>
+  <p class="small footer">
+    Este app ajuda a organizar escolhas de números e jogos de forma divertida.
+    Não existe garantia de ganhos, prêmio ou resultado.
+  </p>
+
+</div>
+
+<script>
+const KEY="rico_facil_cliente_v2";
+let db=JSON.parse(localStorage.getItem(KEY)||'{"used":{},"hist":[],"validUntil":0,"pendingTel":""}');
+if(typeof db.pendingTel==="undefined") db.pendingTel="";
+
+// Revoga acesso de teste anterior só uma vez para testar a tela de pagamento
+if(!localStorage.getItem("rico_facil_revogou_teste_v1")){
+  db.validUntil=0;
+  db.used={};
+  db.pendingTel="";
+  localStorage.setItem(KEY,JSON.stringify(db));
+  localStorage.setItem("rico_facil_revogou_teste_v1","sim");
+}
+let deferredPrompt=null;
+
+function normalizar(t){return (t || "").replace(/\D/g,'');}
+
+function gerarCodigo(telefone){
+  const tel = normalizar(telefone);
+  const hoje = new Date();
+  const ano = hoje.getFullYear();
+  const mes = hoje.getMonth()+1;
+  const chave = "RICO2026";
+  let base = tel + ano + mes + chave;
+  let hash = 0;
+  for(let i=0;i<base.length;i++){
+    hash = ((hash<<5)-hash) + base.charCodeAt(i);
+    hash |= 0;
+  }
+  return String(Math.abs(hash)%9000+1000);
+}
+
+function save(){
+  localStorage.setItem(KEY,JSON.stringify(db));
+  render();
+}
+
+function isPro(){return Date.now() < (db.validUntil || 0);}
+function diasRestantes(){return Math.ceil(((db.validUntil || 0) - Date.now()) / 86400000);}
+
+function sorte(q,max){
+  let a=[];
+  while(a.length<q){
+    let n=Math.floor(Math.random()*max)+1;
+    if(!a.includes(n)) a.push(n);
+  }
+  return a.sort((x,y)=>x-y).map(n=>String(n).padStart(2,"0")).join(" - ");
+}
+
+function pode(jogo){
+  if(isPro()) return true;
+  if(!db.used[jogo]){
+    db.used[jogo]=true;
+    save();
+    return true;
+  }
+  mostrarPagamento();
+  return false;
+}
+
+function salvar(tipo,valor){
+  db.hist.unshift({tipo:tipo,valor:valor,data:new Date().toLocaleString("pt-BR")});
+  if(db.hist.length>40) db.hist=db.hist.slice(0,40);
+  save();
+}
+
+function addResultado(el, texto){
+  el.style.display="block";
+  const div=document.createElement("div");
+  div.className="resultItem";
+  div.innerText=texto;
+  el.prepend(div);
+}
+
+function gerarMega(){
+  if(!pode("mega")) return;
+  let n=sorte(6,60);
+  addResultado(megaOut,n);
+  salvar("Mega-Sena",n);
+}
+
+function gerarLoto(){
+  if(!pode("loto")) return;
+  let n=sorte(15,25);
+  addResultado(lotoOut,n);
+  salvar("Lotofácil",n);
+}
+
+const bichos=[
+  {n:"Avestruz",e:"🐦"},{n:"Águia",e:"🦅"},{n:"Burro",e:"🐴"},{n:"Borboleta",e:"🦋"},{n:"Cachorro",e:"🐶"},
+  {n:"Cabra",e:"🐐"},{n:"Carneiro",e:"🐏"},{n:"Camelo",e:"🐫"},{n:"Cobra",e:"🐍"},{n:"Coelho",e:"🐰"},
+  {n:"Cavalo",e:"🐎"},{n:"Elefante",e:"🐘"},{n:"Galo",e:"🐓"},{n:"Gato",e:"🐱"},{n:"Jacaré",e:"🐊"},
+  {n:"Leão",e:"🦁"},{n:"Macaco",e:"🐵"},{n:"Porco",e:"🐷"},{n:"Pavão",e:"🦚"},{n:"Peru",e:"🦃"},
+  {n:"Touro",e:"🐂"},{n:"Tigre",e:"🐯"},{n:"Urso",e:"🐻"},{n:"Veado",e:"🦌"},{n:"Vaca",e:"🐮"}
+];
+
+function gerarBicho(){
+  roletaBox.style.display="block";
+  bichoOut.style.display="none";
+  bichoOut.innerHTML="";
+  animalSpin.innerHTML='<span class="animalFoto">🐯</span>Toque aqui para girar';
+  roletaBox.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function girarRoletaBicho(){
+  if(!pode("bicho")) return;
+
+  roletaBox.style.display="block";
+  bichoOut.style.display="none";
+  bichoOut.innerHTML="";
+  animalSpin.classList.remove("explosao");
+
+  let voltas=0;
+  const total=26;
+  let delay=95;
+
+  function rodada(){
+    const b=bichos[Math.floor(Math.random()*bichos.length)];
+    animalSpin.innerHTML='<span class="animalFoto">'+b.e+'</span>'+b.n;
+    voltas++;
+
+    if(voltas>=total){
+      const final=bichos[Math.floor(Math.random()*bichos.length)];
+      animalSpin.innerHTML='<span class="animalFoto">💥</span>Hoje seu animal da sorte é...';
+      animalSpin.classList.add("explosao");
+
+      setTimeout(()=>{
+        animalSpin.innerHTML='<span class="animalFoto">'+final.e+'</span>'+final.n;
+        animalSpin.classList.remove("explosao");
+        void animalSpin.offsetWidth;
+        animalSpin.classList.add("explosao");
+        addResultado(bichoOut,final.e+" "+final.n);
+        salvar("Bicho da Sorte",final.e+" "+final.n);
+      },900);
+      return;
+    }
+
+    delay += 12;
+    setTimeout(rodada, delay);
+  }
+
+  rodada();
+}
+
+function mostrarPagamento(){
+  payBox.style.display="block";
+  atualizarFluxoPagamento();
+  payBox.scrollIntoView({behavior:"smooth"});
+}
+
+function copiarPix(){
+  navigator.clipboard.writeText(pix.innerText);
+  alert("Chave Pix copiada.");
+}
+
+function atualizarFluxoPagamento(){
+  const tel=normalizar(db.pendingTel || "");
+  const telefoneArea=document.getElementById("telefoneArea");
+  const codigoArea=document.getElementById("codigoArea");
+  const telefoneSalvo=document.getElementById("telefoneSalvo");
+
+  if(isPro()){
+    if(telefoneArea) telefoneArea.style.display="block";
+    if(codigoArea) codigoArea.style.display="none";
+    return;
+  }
+
+  if(tel){
+    if(telefoneArea) telefoneArea.style.display="none";
+    if(codigoArea) codigoArea.style.display="block";
+    if(telefoneSalvo){
+      telefoneSalvo.style.display="block";
+      telefoneSalvo.innerText="✅ WhatsApp enviado: "+tel+". Agora digite apenas o código recebido.";
+    }
+  }else{
+    if(telefoneArea) telefoneArea.style.display="block";
+    if(codigoArea) codigoArea.style.display="none";
+  }
+}
+
+function avisarWhats(){
+  const tel = normalizar(telLiberar.value);
+  if(!tel){
+    alert("Digite seu WhatsApp antes de avisar.");
+    return;
+  }
+
+  db.pendingTel=tel;
+  localStorage.setItem(KEY,JSON.stringify(db));
+  atualizarFluxoPagamento();
+
+  const msg=encodeURIComponent("Olá, garanti minha sorte grande e já fiz o Pix. Libera o app, por favor. Meu WhatsApp: "+tel);
+  window.open("https://wa.me/5547988804651?text="+msg,"_blank");
+}
+
+function trocarTelefone(){
+  db.pendingTel="";
+  localStorage.setItem(KEY,JSON.stringify(db));
+  if(telLiberar) telLiberar.value="";
+  atualizarFluxoPagamento();
+}
+
+function liberar(){
+  const tel=normalizar(db.pendingTel || telLiberar.value);
+  const cod=(codigoLiberar.value || "").trim();
+  if(!tel || !cod){alert("Digite o código recebido.");return;}
+  const certo=gerarCodigo(tel);
+
+  // Senha de teste do dono: libera acesso para testar o app por 1 dia
+  if(cod === "418471"){
+    db.validUntil=Date.now()+1*24*60*60*1000;
+    db.pendingTel="";
+    save();
+    payBox.style.display="none";
+    alert("Acesso de teste liberado por 1 dia!");
+    return;
+  }
+
+  if(cod !== certo){
+    alert("Código inválido. Confira o telefone enviado no WhatsApp e o código recebido.");
+    return;
+  }
+  db.validUntil=Date.now()+30*24*60*60*1000;
+  db.pendingTel="";
+  save();
+
+  payBox.style.display="none";
+  alert("Acesso liberado por 30 dias!");
+}
+
+function deletarHist(i){
+  db.hist.splice(i,1);
+  save();
+}
+
+function render(){
+  freeMega.style.display = db.used.mega || isPro() ? "none" : "inline-block";
+  freeLoto.style.display = db.used.loto || isPro() ? "none" : "inline-block";
+  freeBicho.style.display = db.used.bicho || isPro() ? "none" : "inline-block";
+
+  if(isPro()){
+    statusBox.innerHTML='<span class="ok">✅ Acesso VIP liberado</span><br>Tempo restante: <b>'+diasRestantes()+'</b> dia(s).';
+  }else{
+    statusBox.innerHTML='🎁 Você tem <b>1 chance grátis</b> em cada jogo. Depois, ao tentar gerar novamente, aparece a liberação VIP por <b>R$ 9,90/mês</b>.';
+  }
+
+  atualizarFluxoPagamento();
+
+  hist.innerHTML = db.hist.length
+    ? db.hist.map((h,i)=>`
+      <div class="histItem">
+        <b>${h.tipo}</b><br>
+        <div style="font-size:18px;margin:5px 0">${h.valor}</div>
+        <small>${h.data}</small>
+        <button class="secondary" onclick="deletarHist(${i})">Deletar</button>
+      </div>
+    `).join("")
+    : '<div class="small">Nada salvo ainda. Gere seu primeiro jogo.</div>';
+}
+
+
+function toggleJogo(id){
+  const el=document.getElementById(id);
+  if(el) el.classList.toggle("open");
+}
+
+function toggleHist(){
+  const box=document.getElementById("histContent");
+  const arrow=document.getElementById("histArrow");
+  box.classList.toggle("open");
+  arrow.innerText=box.classList.contains("open") ? "⬆️" : "⬇️";
+}
+
+function compartilharApp(){
+  const url=location.href;
+  const texto="Olha esse app Rico Fácil: "+url;
+
+  if(navigator.share){
+    navigator.share({title:"Rico Fácil",text:"Olha esse app Rico Fácil:",url:url}).catch(()=>{});
+    return;
+  }
+
+  const msg=encodeURIComponent(texto);
+  const escolha=confirm("Abrir WhatsApp para compartilhar?\n\nOK = WhatsApp normal/Business\nCancelar = copiar link");
+  if(escolha){
+    window.open("https://wa.me/?text="+msg,"_blank");
+  }else{
+    navigator.clipboard.writeText(url);
+    alert("Link do app copiado.");
+  }
+}
+
+
+function criarChuva(){
+  const area=document.getElementById("moneyRain");
+  const itens=["💎","💵","💰","🪙","💎","💵"];
+  for(let i=0;i<28;i++){
+    const s=document.createElement("span");
+    const item=itens[Math.floor(Math.random()*itens.length)];
+    s.className="float "+(item==="💎"?"diamond":"");
+    s.innerText=item;
+    s.style.left=Math.random()*100+"%";
+    s.style.animationDuration=(7+Math.random()*10)+"s";
+    s.style.animationDelay=(-Math.random()*10)+"s";
+    s.style.fontSize=(22+Math.random()*30)+"px";
+    area.appendChild(s);
+  }
+}
+
+window.addEventListener("beforeinstallprompt",(e)=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  document.getElementById("installBox").style.display="block";
+});
+
+async function instalarApp(){
+  if(!deferredPrompt){
+    alert("Se o botão do navegador aparecer, escolha instalar ou adicionar à tela inicial.");
+    return;
+  }
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt=null;
+  document.getElementById("installBox").style.display="none";
+}
+
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+criarChuva();
+render();
+</script>
+</body>
+</html>
